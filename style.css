@@ -1,0 +1,172 @@
+
+        /* Custom CSS to match the image's design */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e6f1f8; /* Light blue background from the image */
+            color: #1a1a1a;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 500px;
+            background-color: #fff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .header {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+        }
+
+        .title-container {
+            color: #1a1a1a;
+        }
+
+        .input-row {
+            background-color: #f0f4f7;
+            transition: background-color 0.3s ease;
+        }
+
+        #input-box {
+            color: #1a1a1a;
+        }
+
+        .add-button {
+            background-color: #1a73e8;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .add-button:hover {
+            background-color: #0e62c2;
+        }
+
+        .task-list li {
+            position: relative;
+            cursor: pointer;
+            padding: 1rem 1.25rem 1rem 3.5rem;
+            transition: background-color 0.2s ease-in-out;
+            background-color: #fff;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .task-list li:hover {
+            background-color: #f0f0f0;
+        }
+
+        .task-list li::before {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #b0b0b0;
+            background-color: #fff;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .task-list li.checked {
+            color: #808080;
+            text-decoration: line-through;
+        }
+
+        .task-list li.checked::before {
+            background-color: #4CAF50;
+            border-color: #4CAF50;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M9.707 16.707a1 1 0 0 1-1.414 0l-3-3a1 1 0 0 1 1.414-1.414L9 14.586l6.293-6.293a1 1 0 0 1 1.414 1.414l-7 7a1 1 0 0 1-.001.001Z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        /* The close button and text are now flex items, so absolute positioning is no longer needed */
+        .task-list li .close-btn {
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .task-list li:hover .close-btn {
+            opacity: 1;
+        }
+
+        .message-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #ff5945;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.5s forwards, fadeOut 3s forwards;
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(120%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-color: #2e344e;
+            color: #f0f4f7;
+        }
+
+        .dark-mode .container {
+            background-color: #3b4255;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark-mode .title-container {
+            color: #f0f4f7;
+        }
+
+        .dark-mode .header {
+            border-bottom: 1px solid #4a5166;
+        }
+
+        .dark-mode .input-row {
+            background-color: #2e344e;
+        }
+
+        .dark-mode #input-box {
+            color: #f0f4f7;
+        }
+        
+        .dark-mode .task-list li {
+            background-color: #3b4255;
+        }
+
+        .dark-mode .task-list li:hover {
+            background-color: #4a5166;
+        }
+
+        .dark-mode .task-list li::before {
+            border-color: #5d667c;
+            background-color: #3b4255;
+        }
+
+        .dark-mode .task-list li.checked {
+            color: #aeb4c0;
+        }
+
+        .dark-mode .task-list li .close-btn {
+            color: #b0b0b0;
+        }
